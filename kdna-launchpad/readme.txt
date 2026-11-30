@@ -4,7 +4,7 @@ Tags: launchpad, giveaway, judging, applications, elementor
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.16
+Stable tag: 1.3.17
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ Test rounds never fire these actions.
 5. Go to Launchpad > Rounds and create the first round.
 
 == Changelog ==
+
+= 1.3.17 =
+* Changed: registered trading names from ABN Lookup now show as tappable buttons under "Trading as", instead of a browser suggestion list. They are always visible, work on phones, and the chosen name is highlighted. Tap it again to clear it. The field can still be typed in.
 
 = 1.3.16 =
 * Fixed: sites with saved email templates still asked winners for content "within 4 weeks". Updating now changes that sentence to 2 weeks in saved templates, leaving the rest of your wording as it is.

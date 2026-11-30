@@ -274,16 +274,17 @@ class KDNA_Launchpad_Abn {
 					array_values( KDNA_Launchpad_Form::word_limits() )
 				),
 				'i18n'     => array(
-					'enterAbn'  => __( 'Enter your ABN above first', 'kdna-launchpad' ),
-					'looking'   => __( 'Looking up your business name…', 'kdna-launchpad' ),
-					'typeName'  => __( 'Type your business name', 'kdna-launchpad' ),
-					'checking'  => __( 'Checking your ABN…', 'kdna-launchpad' ),
-					'invalid'   => __( 'That ABN doesn\'t look right. Please check the 11 digits.', 'kdna-launchpad' ),
-					'valid'     => __( 'ABN looks right.', 'kdna-launchpad' ),
-					'cancelled' => __( 'This ABN has been cancelled, so it can\'t be used to apply.', 'kdna-launchpad' ),
-					'replace'   => __( 'Replace the business name you typed with the registered name?', 'kdna-launchpad' ),
+					'enterAbn'     => __( 'Enter your ABN above first', 'kdna-launchpad' ),
+					'looking'      => __( 'Looking up your business name…', 'kdna-launchpad' ),
+					'typeName'     => __( 'Type your business name', 'kdna-launchpad' ),
+					'checking'     => __( 'Checking your ABN…', 'kdna-launchpad' ),
+					'invalid'      => __( 'That ABN doesn\'t look right. Please check the 11 digits.', 'kdna-launchpad' ),
+					'valid'        => __( 'ABN looks right.', 'kdna-launchpad' ),
+					'cancelled'    => __( 'This ABN has been cancelled, so it can\'t be used to apply.', 'kdna-launchpad' ),
+					'replace'      => __( 'Replace the business name you typed with the registered name?', 'kdna-launchpad' ),
+					'tradingNames' => __( 'Registered trading names for this ABN. Tap one to use it:', 'kdna-launchpad' ),
 					/* translators: 1: words used, 2: word limit. */
-					'words'     => __( '%1$d of %2$d words', 'kdna-launchpad' ),
+					'words'        => __( '%1$d of %2$d words', 'kdna-launchpad' ),
 				),
 			)
 		);
