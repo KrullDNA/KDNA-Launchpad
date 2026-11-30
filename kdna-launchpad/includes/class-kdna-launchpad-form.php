@@ -153,8 +153,18 @@ class KDNA_Launchpad_Form {
 		};
 
 		$terms_link = $terms_url
-			? '<a href="' . esc_url( $terms_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Read the KDNA Launchpad terms and conditions', 'kdna-launchpad' ) . '</a>'
-			: esc_html__( 'Read the KDNA Launchpad terms and conditions', 'kdna-launchpad' );
+			? '<a href="' . esc_url( $terms_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Read the terms and conditions', 'kdna-launchpad' ) . '</a>'
+			: esc_html__( 'Read the terms and conditions', 'kdna-launchpad' );
+
+		// The site's privacy policy page, as set in WordPress under Settings > Privacy.
+		$privacy_url  = get_privacy_policy_url();
+		$privacy_link = $privacy_url
+			? '<a href="' . esc_url( $privacy_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'privacy policy', 'kdna-launchpad' ) . '</a>'
+			: esc_html__( 'privacy policy', 'kdna-launchpad' );
+
+		$consent_note = $terms_link . '<br />'
+			/* translators: %s: link to the privacy policy. */
+			. sprintf( esc_html__( 'We use your details to assess your application and tell you the result. Your business answers may be reviewed with the help of AI, but your name and contact details are never shared with it. See our %s for details.', 'kdna-launchpad' ), $privacy_link );
 
 		$fields = array(
 			array(
@@ -342,13 +352,6 @@ class KDNA_Launchpad_Form {
 				'choices'    => $choices( array( __( 'Yes', 'kdna-launchpad' ), __( 'Some', 'kdna-launchpad' ), __( 'Not yet', 'kdna-launchpad' ) ) ),
 			),
 			array(
-				'id'         => 22,
-				'type'       => 'radio',
-				'label'      => __( 'Do you have your logo and brand colours?', 'kdna-launchpad' ),
-				'isRequired' => true,
-				'choices'    => $choices( array( __( 'Yes', 'kdna-launchpad' ), __( 'No', 'kdna-launchpad' ) ) ),
-			),
-			array(
 				'id'      => 23,
 				'type'    => 'radio',
 				'label'   => __( 'Do you already have a domain name and hosting?', 'kdna-launchpad' ),
@@ -386,8 +389,8 @@ class KDNA_Launchpad_Form {
 				'type'          => 'consent',
 				'label'         => __( 'Terms and conditions', 'kdna-launchpad' ),
 				'isRequired'    => true,
-				'checkboxLabel' => __( 'I have read and agree to the KDNA Launchpad terms and conditions', 'kdna-launchpad' ),
-				'description'   => $terms_link,
+				'checkboxLabel' => __( 'I have read and agree to the Launchpad terms and conditions and privacy policy', 'kdna-launchpad' ),
+				'description'   => $consent_note,
 				'inputs'        => array(
 					array(
 						'id'    => '27.1',
@@ -462,7 +465,8 @@ class KDNA_Launchpad_Form {
 					'to'       => '11',
 					'replyTo'  => '{admin_email}',
 					'subject'  => __( 'We\'ve received your KDNA Launchpad application', 'kdna-launchpad' ),
-					'message'  => '<p>' . __( 'Hi {Your name (First):10.3},', 'kdna-launchpad' ) . '</p>'
+					'message'  => '<h1>' . __( 'Thanks for applying for Launchpad', 'kdna-launchpad' ) . '</h1>'
+						. '<p>' . __( 'Hi {Your name (First):10.3},', 'kdna-launchpad' ) . '</p>'
 						. '<p>' . __( 'Thank you for applying for KDNA Launchpad. We\'ve received your application for {launchpad_business_name}.', 'kdna-launchpad' ) . '</p>'
 						. '<p>' . __( 'Applications are judged after the round closes, and every applicant will hear from us by the winner announcement date shown on our website.', 'kdna-launchpad' ) . '</p>'
 						. '<p>' . __( 'Thanks again,', 'kdna-launchpad' ) . '<br />' . __( 'Nick Krull, KDNA', 'kdna-launchpad' ) . '</p>'

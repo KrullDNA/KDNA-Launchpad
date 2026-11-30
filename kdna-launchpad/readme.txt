@@ -4,7 +4,7 @@ Tags: launchpad, giveaway, judging, applications, elementor
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.17
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,59 @@ Test rounds never fire these actions.
 5. Go to Launchpad > Rounds and create the first round.
 
 == Changelog ==
+
+= 1.3.17 =
+* Changed: registered trading names from ABN Lookup now show as tappable buttons under "Trading as", instead of a browser suggestion list. They are always visible, work on phones, and the chosen name is highlighted. Tap it again to clear it. The field can still be typed in.
+
+= 1.3.16 =
+* Fixed: sites with saved email templates still asked winners for content "within 4 weeks". Updating now changes that sentence to 2 weeks in saved templates, leaving the rest of your wording as it is.
+
+= 1.3.15 =
+* The default "Hosting and next steps" email template now asks for content within 2 weeks of the kick-off meeting, to match the terms.
+
+= 1.3.14 =
+* Fixed: iPhones and iPads no longer zoom in when you tap a field on the Launchpad form. The form's fields use 16px text on those devices only, so the desktop design is unchanged.
+
+= 1.3.13 =
+* New: visual editors (bold, italic, lists and links) in the dashboard email window and in the "Emailing applicants" templates in Settings. Existing templates and Claude drafts are turned into paragraphs automatically.
+
+= 1.3.12 =
+* Email headings are now centred by default, with a Centre or Left choice in Email design.
+
+= 1.3.11 =
+* Fixed: the "Preview the winner email" button now shows the email heading. Sent emails already included it.
+
+= 1.3.10 =
+* New: body text letter spacing in Email design, alongside the heading letter spacing.
+
+= 1.3.9 =
+* New: heading letter spacing in Email design, in pixels (for example -0.5 to tighten). Works in Outlook too.
+
+= 1.3.8 =
+* New: a Heading for the winner and unsuccessful emails, shown at 24px in medium weight above the text. Edit it in Settings > Emails and messages; merge tags work, and leaving it blank means no heading.
+* Headings typed into the application form's KDNA Forms emails (h1 or h2) get the same style, and newly created forms include one in the confirmation email.
+
+= 1.3.7 =
+* The email footer now accepts simple HTML, such as links and bold text. Links match the footer colour, and pressing Enter still starts a new line.
+
+= 1.3.6 =
+* The email logo is now centred and 100px wide by default (both can be changed in Email design), and always uses the full-size image so it stays sharp.
+
+= 1.3.5 =
+* New: email design. Every Launchpad email, and the application form's confirmation and "new application" emails, now use a designed layout with your logo, a Google Font with fallbacks (Arial for Gmail and Outlook), your colours and a footer. Set it up in Settings > Emails and messages > Email design, with a preview button.
+
+= 1.3.4 =
+* New: show round details anywhere in a layout. Use the "Launchpad round info" dynamic tag in any Elementor Heading or Text Editor widget, or the [launchpad_info] shortcode, for example [launchpad_info show="round"]. Choose from the round name, time left (a live countdown), closing date, next round name and next opening date, with optional text to show when there is nothing to show.
+
+= 1.3.3 =
+* New: tags in the countdown wording. Use {round} for the round name, {close_date} for the closing date and {time_left} to place the live countdown anywhere, for example "{round} applications close in {time_left}".
+* New: {next_round} in the closed message, for the name of the next round.
+
+= 1.3.2 =
+* The terms tick box on the built-in form now links to your privacy policy too (the page set in Settings > Privacy), with a short note on how application details are used, including AI. The tick box now reads "I have read and agree to the Launchpad terms and conditions and privacy policy".
+
+= 1.3.1 =
+* Removed the "Do you have your logo and brand colours?" question from the built-in form. The required logo upload already confirms it.
 
 = 1.3.0 =
 * New: "Create the Launchpad form" in Launchpad > Settings builds the complete application form in KDNA Forms with one click: the agreed questions, word limits, the terms tick box, a "new application" email to you and the applicant's confirmation email. Every field is matched automatically.

@@ -244,6 +244,16 @@ class KDNA_Launchpad_Abn {
 		wp_enqueue_script( 'kdna-launchpad-abn', KDNA_LAUNCHPAD_URL . 'assets/js/kdna-launchpad-abn.js', array(), KDNA_LAUNCHPAD_VERSION, true );
 		wp_enqueue_style( 'kdna-launchpad-abn', KDNA_LAUNCHPAD_URL . 'assets/css/kdna-launchpad-abn.css', array(), KDNA_LAUNCHPAD_VERSION );
 
+		// iPhones and iPads zoom into any field with text smaller than 16px, pushing the form off
+		// screen. Only there (the @supports test matches iOS Safari), the form's fields use 16px.
+		$wrapper = '#kform_wrapper_' . $form_id;
+		$fields  = array(
+			$wrapper . ' input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="hidden"])',
+			$wrapper . ' select',
+			$wrapper . ' textarea',
+		);
+		wp_add_inline_style( 'kdna-launchpad-abn', '@supports (-webkit-touch-callout: none) { ' . implode( ', ', $fields ) . ' { font-size: 16px !important; } }' );
+
 		wp_localize_script(
 			'kdna-launchpad-abn',
 			'kdnaLaunchpadAbn',
@@ -264,16 +274,17 @@ class KDNA_Launchpad_Abn {
 					array_values( KDNA_Launchpad_Form::word_limits() )
 				),
 				'i18n'     => array(
-					'enterAbn'  => __( 'Enter your ABN above first', 'kdna-launchpad' ),
-					'looking'   => __( 'Looking up your business name…', 'kdna-launchpad' ),
-					'typeName'  => __( 'Type your business name', 'kdna-launchpad' ),
-					'checking'  => __( 'Checking your ABN…', 'kdna-launchpad' ),
-					'invalid'   => __( 'That ABN doesn\'t look right. Please check the 11 digits.', 'kdna-launchpad' ),
-					'valid'     => __( 'ABN looks right.', 'kdna-launchpad' ),
-					'cancelled' => __( 'This ABN has been cancelled, so it can\'t be used to apply.', 'kdna-launchpad' ),
-					'replace'   => __( 'Replace the business name you typed with the registered name?', 'kdna-launchpad' ),
+					'enterAbn'     => __( 'Enter your ABN above first', 'kdna-launchpad' ),
+					'looking'      => __( 'Looking up your business name…', 'kdna-launchpad' ),
+					'typeName'     => __( 'Type your business name', 'kdna-launchpad' ),
+					'checking'     => __( 'Checking your ABN…', 'kdna-launchpad' ),
+					'invalid'      => __( 'That ABN doesn\'t look right. Please check the 11 digits.', 'kdna-launchpad' ),
+					'valid'        => __( 'ABN looks right.', 'kdna-launchpad' ),
+					'cancelled'    => __( 'This ABN has been cancelled, so it can\'t be used to apply.', 'kdna-launchpad' ),
+					'replace'      => __( 'Replace the business name you typed with the registered name?', 'kdna-launchpad' ),
+					'tradingNames' => __( 'Registered trading names for this ABN. Tap one to use it:', 'kdna-launchpad' ),
 					/* translators: 1: words used, 2: word limit. */
-					'words'     => __( '%1$d of %2$d words', 'kdna-launchpad' ),
+					'words'        => __( '%1$d of %2$d words', 'kdna-launchpad' ),
 				),
 			)
 		);

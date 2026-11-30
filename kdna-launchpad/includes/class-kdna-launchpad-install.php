@@ -92,7 +92,12 @@ class KDNA_Launchpad_Install {
 	private static function maybe_upgrade_settings() {
 		$done = get_option( 'kdna_launchpad_settings_version', '' );
 
+		if ( version_compare( (string) $done, '1.3.16', '>=' ) ) {
+			return;
+		}
+
 		if ( version_compare( (string) $done, '1.1.1', '>=' ) ) {
+			self::upgrade_settings_1_3_16();
 			return;
 		}
 
@@ -121,6 +126,32 @@ class KDNA_Launchpad_Install {
 		}
 
 		update_option( 'kdna_launchpad_settings_version', '1.1.1', false );
+
+		self::upgrade_settings_1_3_16();
+	}
+
+	/**
+	 * 1.3.16: winners now supply their content within 2 weeks of kick-off, not 4.
+	 * Updates that sentence in saved email templates, leaving everything else as it is.
+	 */
+	private static function upgrade_settings_1_3_16() {
+		$settings = get_option( KDNA_LAUNCHPAD_OPTION, array() );
+
+		if ( is_array( $settings ) && ! empty( $settings['compose_templates'] ) && is_array( $settings['compose_templates'] ) ) {
+			foreach ( $settings['compose_templates'] as $index => $template ) {
+				if ( isset( $template['body'] ) && is_string( $template['body'] ) ) {
+					$settings['compose_templates'][ $index ]['body'] = str_replace(
+						'Please send everything within 4 weeks of our kick-off meeting.',
+						'Please send everything within 2 weeks of our kick-off meeting.',
+						$template['body']
+					);
+				}
+			}
+
+			update_option( KDNA_LAUNCHPAD_OPTION, $settings, false );
+		}
+
+		update_option( 'kdna_launchpad_settings_version', '1.3.16', false );
 	}
 
 	/**
@@ -353,6 +384,9 @@ class KDNA_Launchpad_Install {
 			// Stage 3: emails. The applicant confirmation email is sent by KDNA Forms.
 			'emails'                   => self::default_emails(),
 
+			// 1.3.5: the look of every email (see KDNA_Launchpad_Email_Design).
+			'email_design'             => array(),
+
 			// 1.3.0: the terms page linked from the application form's tick box.
 			'terms_url'                => '',
 			'word_limits'              => array(),
@@ -397,6 +431,7 @@ class KDNA_Launchpad_Install {
 		return array(
 			'winner'       => array(
 				'subject' => __( 'Congratulations {first_name}, {business_name} has won KDNA Launchpad', 'kdna-launchpad' ),
+				'heading' => __( 'Congratulations, you\'ve won Launchpad!', 'kdna-launchpad' ),
 				'body'    => '<p>' . __( 'Hi {first_name},', 'kdna-launchpad' ) . '</p>'
 					. '<p>' . __( 'Thank you for applying for KDNA Launchpad ({round_name}). We\'re delighted to tell you that {business_name} has been chosen as the winner.', 'kdna-launchpad' ) . '</p>'
 					. '<p>' . __( 'We\'ll be in touch in the next few days to book a kick-off meeting. In the meantime, you can get ready by setting up your domain name and WordPress hosting (we recommend VentraIP), and gathering your words, photos, logo files, brand colours and fonts.', 'kdna-launchpad' ) . '</p>'
@@ -405,6 +440,7 @@ class KDNA_Launchpad_Install {
 			),
 			'unsuccessful' => array(
 				'subject' => __( 'Your KDNA Launchpad application, {round_name}', 'kdna-launchpad' ),
+				'heading' => __( 'Thank you for applying for Launchpad', 'kdna-launchpad' ),
 				'body'    => '<p>' . __( 'Hi {first_name},', 'kdna-launchpad' ) . '</p>'
 					. '<p>' . __( 'Thank you for applying for KDNA Launchpad ({round_name}), and for telling us about {business_name}. We had many strong applications, and this time {business_name} wasn\'t chosen.', 'kdna-launchpad' ) . '</p>'
 					. '<p>' . __( 'You\'re very welcome to apply again. The next round opens on {next_open_date}.', 'kdna-launchpad' ) . '</p>'
@@ -439,7 +475,7 @@ class KDNA_Launchpad_Install {
 			array(
 				'name'    => __( 'Hosting and next steps', 'kdna-launchpad' ),
 				'subject' => __( 'Next steps for your new website, {business_name}', 'kdna-launchpad' ),
-				'body'    => __( "Hi {first_name},\n\nCongratulations again! Here's how to get ready for your kick-off meeting:\n\n1. Domain and hosting: set up your domain name and a WordPress hosting plan. We recommend VentraIP (ventraip.com.au), an Australian host with local support. If you'd prefer another host, check with me before you buy.\n\n2. Your words: up to 5 pages, with up to 400 words per page, written and proofread.\n\n3. Your images: at least 10 good-quality photos you have the right to use.\n\n4. Your brand: your logo (ideally a vector file such as SVG, AI, EPS or PDF), brand colours and fonts.\n\nPlease send everything within 4 weeks of our kick-off meeting. If you'd like more than Launchpad covers, such as extra pages or an online shop, I'll quote the extras separately at 25% off.\n\nNick Krull, KDNA", 'kdna-launchpad' ),
+				'body'    => __( "Hi {first_name},\n\nCongratulations again! Here's how to get ready for your kick-off meeting:\n\n1. Domain and hosting: set up your domain name and a WordPress hosting plan. We recommend VentraIP (ventraip.com.au), an Australian host with local support. If you'd prefer another host, check with me before you buy.\n\n2. Your words: up to 5 pages, with up to 400 words per page, written and proofread.\n\n3. Your images: at least 10 good-quality photos you have the right to use.\n\n4. Your brand: your logo (ideally a vector file such as SVG, AI, EPS or PDF), brand colours and fonts.\n\nPlease send everything within 2 weeks of our kick-off meeting. If you'd like more than Launchpad covers, such as extra pages or an online shop, I'll quote the extras separately at 25% off.\n\nNick Krull, KDNA", 'kdna-launchpad' ),
 			),
 		);
 	}

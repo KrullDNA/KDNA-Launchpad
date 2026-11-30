@@ -3,7 +3,7 @@
  *
  * As soon as 11 digits pass the official checksum, the ABN is looked up on the
  * Australian Business Register (when ABN Lookup is set up). The business name
- * fills itself in, registered trading names are offered for "Trading as", and a
+ * fills itself in, registered trading names are offered as buttons under "Trading as", and a
  * short confirmation shows under the ABN. Anything the applicant typed into the
  * business name themselves is never replaced without asking.
  *
@@ -60,13 +60,63 @@
 		status.setAttribute( 'aria-live', 'polite' );
 		abn.insertAdjacentElement( 'afterend', status );
 
-		// Registered trading names, offered as suggestions for "Trading as".
+		// Registered trading names, offered as buttons under "Trading as". Buttons work the same
+		// on every device; a browser suggestion list is hidden on phones and easy to miss on desktop.
 		var suggestions = null;
+		var suggestionList = null;
 		if ( trading ) {
-			suggestions = document.createElement( 'datalist' );
-			suggestions.id = config.trading + '_suggestions';
+			suggestions = document.createElement( 'div' );
+			suggestions.className = 'kdna-launchpad-trading';
+			suggestions.hidden = true;
+
+			var suggestionLabel = document.createElement( 'p' );
+			suggestionLabel.className = 'kdna-launchpad-trading__label';
+			suggestionLabel.textContent = i18n.tradingNames || '';
+			suggestions.appendChild( suggestionLabel );
+
+			suggestionList = document.createElement( 'div' );
+			suggestionList.className = 'kdna-launchpad-trading__names';
+			suggestions.appendChild( suggestionList );
+
 			trading.insertAdjacentElement( 'afterend', suggestions );
-			trading.setAttribute( 'list', suggestions.id );
+
+			// Show which name is chosen, including when the applicant types one themselves.
+			trading.addEventListener( 'input', function () {
+				markChosen();
+			} );
+		}
+
+		function markChosen() {
+			if ( ! suggestionList ) {
+				return;
+			}
+			suggestionList.querySelectorAll( 'button' ).forEach( function ( button ) {
+				var chosen = button.textContent === trading.value.trim();
+				button.classList.toggle( 'is-chosen', chosen );
+				button.setAttribute( 'aria-pressed', chosen ? 'true' : 'false' );
+			} );
+		}
+
+		function showTradingNames( names ) {
+			if ( ! suggestions ) {
+				return;
+			}
+			suggestionList.innerHTML = '';
+			( names || [] ).forEach( function ( name ) {
+				var button = document.createElement( 'button' );
+				button.type = 'button';
+				button.className = 'kdna-launchpad-trading__name';
+				button.textContent = name;
+				button.addEventListener( 'click', function () {
+					// Tap again to clear it.
+					trading.value = trading.value.trim() === name ? '' : name;
+					trading.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+					trading.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+				} );
+				suggestionList.appendChild( button );
+			} );
+			suggestions.hidden = 0 === suggestionList.children.length;
+			markChosen();
 		}
 
 		var lastDigits = '';
@@ -110,6 +160,8 @@
 			}
 			lastDigits = digits;
 			request++;
+
+			showTradingNames( [] );
 
 			if ( digits.length < 11 ) {
 				setStatus( '' );
@@ -187,14 +239,7 @@
 					}
 				}
 
-				if ( suggestions ) {
-					suggestions.innerHTML = '';
-					( result.business_names || [] ).forEach( function ( name ) {
-						var option = document.createElement( 'option' );
-						option.value = name;
-						suggestions.appendChild( option );
-					} );
-				}
+				showTradingNames( result.business_names );
 			} ).catch( function () {
 				if ( mine === request ) {
 					setBusy( false );
