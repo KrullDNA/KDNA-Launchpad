@@ -4,7 +4,7 @@ Tags: launchpad, giveaway, judging, applications, elementor
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.18
+Stable tag: 1.3.19
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ Test rounds never fire these actions.
 5. Go to Launchpad > Rounds and create the first round.
 
 == Changelog ==
+
+= 1.3.19 =
+* New: the Launchpad Status badge now scrolls smoothly to a section on the same page (such as #apply) instead of jumping, with a Scroll offset you can set for desktop, tablet and mobile. People who have asked their device to reduce motion go straight there.
 
 = 1.3.18 =
 * New: Launchpad Status widget for Elementor, a badge that says "Applications now open" while a round is open and "Applications open on [date]" before the next one, changing by itself with your round dates. Fully styleable (typography, colours, background, border, radius, padding, shadow, alignment), with an optional link and editor previews. Also available as the [launchpad_status] shortcode.

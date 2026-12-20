@@ -76,6 +76,53 @@
 		setInterval( tick, 15000 );
 	}
 
+	/*
+	 * Smooth scrolling for status badge links to a section on the same page,
+	 * such as #apply. Leaves the gap set in the widget's Scroll offset for each device,
+	 * and jumps instantly for people who have asked their device to reduce motion.
+	 */
+	document.addEventListener( 'click', function ( event ) {
+		var link = event.target.closest ? event.target.closest( 'a.kdna-launchpad-status' ) : null;
+		var hash, target, wrap, offset, top, reduce;
+
+		if ( ! link || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
+			return;
+		}
+
+		// Only links to this page.
+		if ( link.pathname.replace( /\/$/, '' ) !== window.location.pathname.replace( /\/$/, '' ) || link.host !== window.location.host || ! link.hash || link.hash.length < 2 ) {
+			return;
+		}
+
+		hash = decodeURIComponent( link.hash.slice( 1 ) );
+		target = document.getElementById( hash ) || document.querySelector( '[name="' + hash.replace( /"/g, '' ) + '"]' );
+		if ( ! target ) {
+			return;
+		}
+
+		event.preventDefault();
+
+		// The offset for the current device comes from the widget's Scroll offset setting (a CSS variable,
+		// so it follows the site's own tablet and mobile breakpoints).
+		wrap = link.closest( '.kdna-launchpad-status-wrap' );
+		offset = wrap ? parseFloat( window.getComputedStyle( wrap ).getPropertyValue( '--kdna-launchpad-scroll-offset' ) ) || parseFloat( wrap.getAttribute( 'data-scroll-offset' ) ) || 0 : 0;
+		top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+		reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		window.scrollTo( { top: Math.max( 0, top ), behavior: reduce ? 'auto' : 'smooth' } );
+
+		// Keep the address bar in step without the browser jumping.
+		if ( window.history && window.history.pushState ) {
+			window.history.pushState( null, '', '#' + hash );
+		}
+
+		// Move keyboard focus to the section, for people using a keyboard or screen reader.
+		if ( ! target.hasAttribute( 'tabindex' ) ) {
+			target.setAttribute( 'tabindex', '-1' );
+		}
+		target.focus( { preventScroll: true } );
+	} );
+
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', start );
 	} else {

@@ -190,7 +190,21 @@ class KDNA_Launchpad_Status_Widget extends Widget_Base {
 				'type'        => Controls_Manager::URL,
 				'placeholder' => '#apply',
 				'separator'   => 'before',
-				'description' => esc_html__( 'For example, #apply to jump to the form further down the page.', 'kdna-launchpad' ),
+				'description' => esc_html__( 'For example, #apply to glide down to the section with the CSS ID "apply".', 'kdna-launchpad' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'scroll_offset',
+			array(
+				'label'       => esc_html__( 'Scroll offset (px)', 'kdna-launchpad' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 0,
+				'max'         => 400,
+				'selectors'   => array(
+					'{{WRAPPER}} .kdna-launchpad-status-wrap' => '--kdna-launchpad-scroll-offset: {{VALUE}};',
+				),
+				'description' => esc_html__( 'Links to a section on the same page scroll smoothly. This is the gap left above the section when it arrives, for example the height of a sticky header. Set it for each device with the device icon.', 'kdna-launchpad' ),
 			)
 		);
 
