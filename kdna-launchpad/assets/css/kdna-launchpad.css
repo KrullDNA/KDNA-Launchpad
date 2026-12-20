@@ -65,3 +65,23 @@
 	color: #4b5563;
 	text-align: center;
 }
+
+/* Launchpad Status badge: a pill by default. The widget's style controls override all of this. */
+.kdna-launchpad-status-wrap {
+	line-height: 1;
+}
+
+.kdna-launchpad-status {
+	display: inline-block;
+	padding: 0.5em 1.25em;
+	border-radius: 999px;
+	background: #000;
+	color: #fff;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+a.kdna-launchpad-status:hover,
+a.kdna-launchpad-status:focus {
+	text-decoration: none;
+}

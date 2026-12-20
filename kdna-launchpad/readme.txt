@@ -4,7 +4,7 @@ Tags: launchpad, giveaway, judging, applications, elementor
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.17
+Stable tag: 1.3.18
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ Test rounds never fire these actions.
 5. Go to Launchpad > Rounds and create the first round.
 
 == Changelog ==
+
+= 1.3.18 =
+* New: Launchpad Status widget for Elementor, a badge that says "Applications now open" while a round is open and "Applications open on [date]" before the next one, changing by itself with your round dates. Fully styleable (typography, colours, background, border, radius, padding, shadow, alignment), with an optional link and editor previews. Also available as the [launchpad_status] shortcode.
 
 = 1.3.17 =
 * Changed: registered trading names from ABN Lookup now show as tappable buttons under "Trading as", instead of a browser suggestion list. They are always visible, work on phones, and the chosen name is highlighted. Tap it again to clear it. The field can still be typed in.
